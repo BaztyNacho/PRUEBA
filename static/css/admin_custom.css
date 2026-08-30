@@ -1,0 +1,29 @@
+:root {
+    --primary: #FF5B04;
+    --secondary: #16232A;
+    --accent: #075056;
+    --primary-fg: #fff;
+
+    --header-color: #E4EEF0;
+    --header-branding-color: #FF5B04;
+    --header-bg: #16232A;
+    --header-link-color: #E4EEF0;
+
+    --breadcrumbs-fg: #E4EEF0;
+    --breadcrumbs-link-fg: #fff;
+    --breadcrumbs-bg: #075056;
+
+    --link-fg: #075056;
+    --link-hover-color: #16232A;
+    --link-selected-fg: #FF5B04;
+
+    --button-bg: #FF5B04;
+    --button-fg: #fff;
+    --button-hover-bg: #16232A;
+
+    --default-button-bg: #075056;
+    --default-button-hover-bg: #16232A;
+
+    --body-bg: #E4EEF0;
+    --body-fg: #16232A;
+}

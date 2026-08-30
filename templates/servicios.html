@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Servicios | Mi Empresa{% endblock %}
+
+{% block banner %}
+<div class="banner">Nuestros servicios</div>
+{% endblock %}
+
+{% block content %}
+<h1>Lo que ofrecemos</h1>
+<p>
+    Desarrollamos sistemas web a medida, APIs REST, paneles de administración y soluciones
+    de bases de datos, adaptados a las necesidades de cada cliente.
+</p>
+
+<h1>Accesos rápidos del sistema</h1>
+<p>Como parte de este proyecto, puedes acceder directamente a los siguientes módulos:</p>
+
+<a href="/api/" class="btn-endpoint" target="_blank">Ir a la API (/api/)</a>
+<a href="/admin/" class="btn-endpoint" target="_blank">Ir al Panel Admin (/admin/)</a>
+{% endblock %}

@@ -1,0 +1,41 @@
+:root {
+    --mirage: #16232A;
+    --blaze: #FF5B04;
+    --seagreen: #075056;
+    --sand: #E4EEF0;
+}
+
+body {
+    background-color: var(--sand) !important;
+}
+
+.navbar-inverse {
+    background-color: var(--mirage) !important;
+    border-color: var(--mirage) !important;
+}
+
+.navbar-inverse .navbar-brand {
+    color: var(--sand) !important;
+}
+
+.breadcrumb {
+    background-color: var(--seagreen) !important;
+}
+
+.breadcrumb li a {
+    color: #fff !important;
+}
+
+.btn-primary {
+    background-color: var(--blaze) !important;
+    border-color: var(--blaze) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--mirage) !important;
+    border-color: var(--mirage) !important;
+}
+
+.page-header h1 {
+    color: var(--mirage);
+}

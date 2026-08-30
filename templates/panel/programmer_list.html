@@ -1,0 +1,56 @@
+{% extends 'panel/base_panel.html' %}
+{% block title %}Programadores{% endblock %}
+{% block panel_content %}
+
+<div class="panel-banner">
+    <h1>Programadores</h1>
+    <a href="{% url 'programmer_create' %}" class="btn-nuevo">+ Nuevo Programador</a>
+</div>
+
+<table id="tabla-programadores" class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre completo</th>
+            <th>Apodo</th>
+            <th>Lenguaje</th>
+            <th>Edad</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in programadores %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.fullname }}</td>
+            <td>{{ p.nickname }}</td>
+            <td>{{ p.language }}</td>
+            <td>{{ p.age }}</td>
+            <td>{% if p.is_active %}Sí{% else %}No{% endif %}</td>
+            <td>
+                <a href="{% url 'programmer_update' p.id %}" class="btn-accion btn-editar" title="Editar">✎</a>
+                <a href="{% url 'programmer_delete' p.id %}" class="btn-accion btn-eliminar" title="Eliminar">🗑</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function () {
+        $('#tabla-programadores').DataTable({
+            language: {
+                search: "Buscar:",
+                lengthMenu: "Mostrar _MENU_ registros",
+                info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                paginate: { previous: "Anterior", next: "Siguiente" },
+                zeroRecords: "No se encontraron resultados"
+            }
+        });
+    });
+</script>
+{% endblock %}

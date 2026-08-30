@@ -1,0 +1,48 @@
+{% extends 'panel/base_panel.html' %}
+{% block title %}Clases{% endblock %}
+{% block panel_content %}
+
+<div class="panel-banner">
+    <h1>Clases</h1>
+    <a href="{% url 'clase_create' %}" class="btn-nuevo">+ Nueva Clase</a>
+</div>
+
+<table id="tabla-clases" class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in clases %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>
+                <a href="{% url 'clase_update' c.id %}" class="btn-accion btn-editar" title="Editar">✎</a>
+                <a href="{% url 'clase_delete' c.id %}" class="btn-accion btn-eliminar" title="Eliminar">🗑</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function () {
+        $('#tabla-clases').DataTable({
+            language: {
+                search: "Buscar:",
+                lengthMenu: "Mostrar _MENU_ registros",
+                info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                paginate: { previous: "Anterior", next: "Siguiente" },
+                zeroRecords: "No se encontraron resultados"
+            }
+        });
+    });
+</script>
+{% endblock %}

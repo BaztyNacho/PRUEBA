@@ -1,0 +1,56 @@
+{% extends 'panel/base_panel.html' %}
+{% block title %}Estudiantes{% endblock %}
+{% block panel_content %}
+
+<div class="panel-banner">
+    <h1>Estudiantes</h1>
+    <a href="{% url 'estudiante_create' %}" class="btn-nuevo">+ Nuevo Estudiante</a>
+</div>
+
+<table id="tabla-estudiantes" class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>Número</th>
+            <th>Nombre titular</th>
+            <th>Salón</th>
+            <th>Clases</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in estudiantes %}
+        <tr>
+            <td>{{ e.numero }}</td>
+            <td>{{ e.nombre_titular }}</td>
+            <td>{{ e.salon }}</td>
+            <td>
+                {% for c in e.clases.all %}
+                    <span class="badge-clase">{{ c.nombre }}</span>
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{% url 'estudiante_update' e.id %}" class="btn-accion btn-editar" title="Editar">✎</a>
+                <a href="{% url 'estudiante_delete' e.id %}" class="btn-accion btn-eliminar" title="Eliminar">🗑</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function () {
+        $('#tabla-estudiantes').DataTable({
+            language: {
+                search: "Buscar:",
+                lengthMenu: "Mostrar _MENU_ registros",
+                info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                paginate: { previous: "Anterior", next: "Siguiente" },
+                zeroRecords: "No se encontraron resultados"
+            }
+        });
+    });
+</script>
+{% endblock %}

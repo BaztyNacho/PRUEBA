@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Contacto | Mi Empresa{% endblock %}
+
+{% block banner %}
+<div class="banner">Contáctanos</div>
+{% endblock %}
+
+{% block content %}
+<h1>Escríbenos</h1>
+<p>¿Tienes dudas o quieres cotizar un proyecto? Completa el formulario y te responderemos a la brevedad.</p>
+
+<form method="post" class="form-contacto needs-validation" novalidate>
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre completo</label>
+        <input type="text" class="form-control" id="nombre" name="nombre" required>
+        <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+    </div>
+
+    <div class="mb-3">
+        <label for="email" class="form-label">Correo electrónico</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+        <div class="invalid-feedback">Ingresa un correo válido.</div>
+    </div>
+
+    <div class="mb-3">
+        <label for="asunto" class="form-label">Asunto</label>
+        <input type="text" class="form-control" id="asunto" name="asunto" required>
+        <div class="invalid-feedback">Por favor ingresa un asunto.</div>
+    </div>
+
+    <div class="mb-3">
+        <label for="mensaje" class="form-label">Mensaje</label>
+        <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required></textarea>
+        <div class="invalid-feedback">Escribe tu mensaje.</div>
+    </div>
+
+    <button type="submit" class="btn btn-enviar">Enviar mensaje</button>
+</form>
+{% endblock %}

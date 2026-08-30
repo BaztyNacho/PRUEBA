@@ -1,0 +1,25 @@
+{% extends 'panel/base_panel.html' %}
+{% block title %}Panel de Administración{% endblock %}
+{% block panel_content %}
+<h1 class="mb-4">Panel de administración</h1>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Programadores</h5>
+            <a href="{% url 'programmer_list' %}" class="btn-nuevo mt-2 d-inline-block">Gestionar</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Estudiantes</h5>
+            <a href="{% url 'estudiante_list' %}" class="btn-nuevo mt-2 d-inline-block">Gestionar</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Clases</h5>
+            <a href="{% url 'clase_list' %}" class="btn-nuevo mt-2 d-inline-block">Gestionar</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

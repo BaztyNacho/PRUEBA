@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Estudiantes | Mi Empresa{% endblock %}
+
+{% block banner %}
+<div class="banner">Vista de datos — Estudiantes</div>
+{% endblock %}
+
+{% block content %}
+<h1>Listado de Estudiantes</h1>
+<p>Visualización general de los estudiantes registrados, junto a las clases en las que están inscritos.</p>
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+
+<table id="tabla-estudiantes-api" class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>Número</th>
+            <th>Nombre del estudiante</th>
+            <th>Salón</th>
+            <th>Clases</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in estudiantes %}
+        <tr>
+            <td>{{ e.numero }}</td>
+            <td>{{ e.nombre_titular }}</td>
+            <td>{{ e.salon }}</td>
+            <td>
+                {% for c in e.clases.all %}
+                    <span class="badge-clase">{{ c.nombre }}</span>
+                {% endfor %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#tabla-estudiantes-api').DataTable({
+            language: {
+                search: "Buscar:",
+                lengthMenu: "Mostrar _MENU_ registros",
+                info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                paginate: { previous: "Anterior", next: "Siguiente" },
+                zeroRecords: "No se encontraron resultados"
+            }
+        });
+    });
+</script>
+{% endblock %}

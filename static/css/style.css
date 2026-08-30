@@ -1,0 +1,153 @@
+:root {
+  --mirage: #16232A;
+  --blaze: #FF5B04;
+  --seagreen: #075056;
+  --sand: #E4EEF0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--sand); 
+  color: var(--mirage);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar-custom {
+  background-color: var(--mirage);
+  padding: 1rem 2rem;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo {
+  color: var(--sand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  color: var(--sand);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(228, 238, 240, 0.1);
+}
+
+.nav-link.active {
+  background-color: var(--blaze);
+  color: #fff;
+}
+
+/* ---------- BANNER ---------- */
+.banner {
+  background-color: var(--blaze);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  padding: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- CONTENT ---------- */
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  line-height: 1.6;
+}
+
+.content h1 {
+  color: var(--mirage);
+  margin-bottom: 1rem;
+}
+
+/* ---------- BOTONES DE ENDPOINTS ---------- */
+.btn-endpoint {
+  display: inline-block;
+  background-color: var(--seagreen);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.8rem 1.6rem;
+  border-radius: 6px;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  transition: background-color 0.2s ease;
+}
+
+.btn-endpoint:hover {
+  background-color: var(--mirage);
+  color: #fff;
+}
+
+/* ---------- FORMULARIO DE CONTACTO ---------- */
+.form-contacto label {
+  color: var(--mirage);
+  font-weight: 600;
+}
+
+.form-contacto .form-control {
+  border: 1px solid var(--seagreen);
+  border-radius: 6px;
+}
+
+.form-contacto .form-control:focus {
+  border-color: var(--blaze);
+  box-shadow: 0 0 0 0.2rem rgba(255, 91, 4, 0.2);
+}
+
+.btn-enviar {
+  background-color: var(--blaze);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  padding: 0.7rem 2rem;
+  border-radius: 6px;
+}
+
+.btn-enviar:hover {
+  background-color: var(--seagreen);
+  color: #fff;
+}
+
+/* ---------- FOOTER ---------- */
+.footer-custom {
+  background-color: var(--mirage);
+  color: var(--sand);
+  text-align: center;
+  padding: 1.2rem;
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+.badge-clase {
+    display: inline-block;
+    background-color: var(--seagreen);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin: 2px 2px 2px 0;
+}
